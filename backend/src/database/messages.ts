@@ -12,3 +12,15 @@ export async function getMessages(): Promise<Message[]> {
 
   return rows;
 }
+
+export async function createMessage(username: string, text: string): Promise<Message> {
+  const { rows } = await pool.query<Message>(
+    `INSERT INTO messages (username, text)
+     VALUES ($1, $2)
+     RETURNING ${columns};`,
+
+    [username, text]
+  );
+
+  return rows[0];
+}
