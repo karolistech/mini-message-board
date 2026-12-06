@@ -1,5 +1,18 @@
+:root {
+  --color-border: #4a5473;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+@media (min-width: 768px) {
+  body {
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }

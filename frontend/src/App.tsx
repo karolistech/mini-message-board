@@ -23,6 +23,26 @@ export default function App() {
 
   return (
     <div className="app">
+      <header className="header">
+        HEADER
+      </header>
+
+      <div className="messages">
+        {messages.map(message => (
+          <div key={message.id} className="message">
+            <div className="message__header">
+              <span className="message__username">{message.username}</span>
+              <span className="message__timestamp">{message.timestamp}</span>
+            </div>
+
+            <p className="message__text">{message.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="composer">
+        COMPOSER
+      </div>
     </div>
   );
 }
