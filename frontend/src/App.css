@@ -14,6 +14,37 @@
   gap: 0.5rem;
 }
 
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.composer__textarea {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  resize: none;
+  border: 1px solid var(--color-border);
+  font: inherit;
+}
+
+.composer__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.composer__button {
+  width: 36px;
+  height: 36px;
+}
+
+.composer__icon {
+  width: 50%;
+  height: 50%;
+}
+
 @media (min-width: 768px) {
   .app {
     padding: 1rem 1.25rem;

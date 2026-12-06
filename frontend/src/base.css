@@ -8,6 +8,15 @@
   padding: 0;
 }
 
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 @media (min-width: 768px) {
   body {
     min-height: 100dvh;
