@@ -14,6 +14,40 @@
   gap: 0.5rem;
 }
 
+.loading {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading__icon {
+  width: 48px;
+  height: 48px;
+  animation: spin 1s linear infinite;
+}
+
+.loading__text {
+  text-align: center;
+}
+
+.error {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error__button {
+  width: 36px;
+  height: 36px;
+}
+
+.error__icon {
+  width: 60%;
+  height: 60%;
+}
+
 .message {
   display: flex;
   flex-direction: column;
@@ -56,6 +90,16 @@
 .composer__icon {
   width: 50%;
   height: 50%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (min-width: 768px) {

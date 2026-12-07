@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" opacity="0.2" />
+    <circle cx="12" cy="12" r="9" stroke-dasharray="14 42.5" />
+  </symbol>
+
+  <symbol id="retry" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21 3v5h-5l2.0-2.0A8.5 8.5 0 1 0 20.5 12h1.5a10 10 0 1 1-3.1-7.1L21 3 Z" />
+  </symbol>
+
   <symbol id="send" viewBox="0 0 24 24" fill="currentColor">
     <path d="M11.86 13.41L19.4 5.88L14.43 19.73L11.86 13.41zM18.12 4.61L10.59 12.14L4.27 9.57L18.12 4.61zM2.4 10.75L10.12 13.88L13.25 21.6C13.45 22.09 13.93 22.42 14.46 22.42C15.01 22.42 15.5 22.07 15.69 21.55L22.37 2.92C22.5 2.55 22.41 2.15 22.13 1.87C21.86 1.59 21.45 1.5 21.08 1.63L2.45 8.31C1.93 8.5 1.58 8.99 1.58 9.54C1.58 10.07 1.9 10.55 2.4 10.75 Z" />
   </symbol>

@@ -12,12 +12,23 @@ import icons from "#/assets/icons/icons.svg";
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+  const [slow, setSlow] = useState<boolean>(false);
+  const [sending, setSending] = useState<boolean>(false);
+  const [error, setError] = useState<boolean>(false);
+  const [attempt, setAttempt] = useState<number>(0);
 
   const groups = useMemo(() => groupMessages(messages), [messages]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  const disabled = !text.trim() || loading || sending;
+
   useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 5000);
+
+    setLoading(true);
+
     (async () => {
       try {
         const messages = await fetchMessages();
@@ -25,9 +36,13 @@ export default function App() {
         setMessages(messages);
       } catch (error) {
         console.error(error);
+        setError(true);
+      } finally {
+        clearTimeout(timer);
+        setLoading(false);
       }
     })();
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     const messagesEnd = messagesEndRef.current;
@@ -38,6 +53,10 @@ export default function App() {
   }, [messages]);
 
   async function sendMessage() {
+    if (disabled) return;
+
+    setSending(true);
+
     try {
       const message = await createMessage("Guest", text);
 
@@ -45,7 +64,15 @@ export default function App() {
       setMessages(messages => [...messages, message]);
     } catch (error) {
       console.error(error);
+    } finally {
+      setSending(false);
     }
+  }
+
+  function retry() {
+    setSlow(false);
+    setError(false);
+    setAttempt(attempt => attempt + 1);
   }
 
   function handleInput(e: ChangeEvent<HTMLTextAreaElement>) {
@@ -68,6 +95,30 @@ export default function App() {
       </header>
 
       <div className="messages">
+        {loading && (
+          <div className="loading">
+            <svg className="loading__icon">
+              <use href={`${icons}#spinner`} />
+            </svg>
+
+            <p className="loading__text">
+              {slow ? "Waking up the server, this can take up to a minute..." : "Loading messages..."}
+            </p>
+          </div>
+        )}
+
+        {error && (
+          <div className="error">
+            <p className="error__text">Messages failed to load.</p>
+
+            <button className="error__button" onClick={retry}>
+              <svg className="error__icon">
+                <use href={`${icons}#retry`} />
+              </svg>
+            </button>
+          </div>
+        )}
+
         {groups.map(group => (
           <div key={group.id} className="message">
             <div className="message__header">
@@ -91,7 +142,7 @@ export default function App() {
         />
 
         <div className="composer__actions">
-          <button className="composer__button" onClick={sendMessage}>
+          <button className="composer__button" onClick={sendMessage} disabled={disabled}>
             <svg className="composer__icon">
               <use href={`${icons}#send`} />
             </svg>
