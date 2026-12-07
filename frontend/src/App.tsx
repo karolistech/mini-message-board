@@ -10,6 +10,7 @@ import "#/App.css";
 import icons from "#/assets/icons/icons.svg";
 
 export default function App() {
+  const [username, setUsername] = useState<string>("Guest");
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
@@ -22,7 +23,7 @@ export default function App() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const disabled = !text.trim() || loading || sending;
+  const disabled = !username.trim() || !text.trim() || loading || sending;
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 5000);
@@ -58,7 +59,7 @@ export default function App() {
     setSending(true);
 
     try {
-      const message = await createMessage("Guest", text);
+      const message = await createMessage(username, text);
 
       setText("");
       setMessages(messages => [...messages, message]);
@@ -73,6 +74,12 @@ export default function App() {
     setSlow(false);
     setError(false);
     setAttempt(attempt => attempt + 1);
+  }
+
+  function updateUsername(e: ChangeEvent<HTMLInputElement>) {
+    const value = e.target.value;
+
+    setUsername(value);
   }
 
   function handleInput(e: ChangeEvent<HTMLTextAreaElement>) {
@@ -91,7 +98,16 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        HEADER
+        <div className="header__user">
+          <span className="header__avatar">
+            {username.charAt(0).toUpperCase() || "?"}
+          </span>
+
+          <input
+            type="text" className="header__input" placeholder="Enter a username..."
+            value={username} onChange={updateUsername} maxLength={20}
+          />
+        </div>
       </header>
 
       <div className="messages">
