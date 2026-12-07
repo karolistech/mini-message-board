@@ -14,6 +14,19 @@
   gap: 0.5rem;
 }
 
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.25rem;
+}
+
+.message__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .composer {
   display: flex;
   align-items: center;

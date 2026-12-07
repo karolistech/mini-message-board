@@ -1,8 +1,10 @@
-import { type ChangeEvent, type KeyboardEvent, useEffect, useState } from "react";
+import { type ChangeEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 
-import type { Message } from "#/types/message.ts";
+import type { Message, MessageGroup } from "#/types/message.ts";
 
 import { createMessage, fetchMessages } from "#/api/messages.ts";
+
+import { formatTime } from "#/utils/format-time.ts";
 
 import "#/App.css";
 import icons from "#/assets/icons/icons.svg";
@@ -10,6 +12,10 @@ import icons from "#/assets/icons/icons.svg";
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState<string>("");
+
+  const groups = useMemo(() => groupMessages(messages), [messages]);
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     (async () => {
@@ -22,6 +28,14 @@ export default function App() {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    const messagesEnd = messagesEndRef.current;
+
+    if (messagesEnd === null) return;
+
+    messagesEnd.scrollIntoView({ behavior: "instant" });
+  }, [messages]);
 
   async function sendMessage() {
     try {
@@ -54,16 +68,20 @@ export default function App() {
       </header>
 
       <div className="messages">
-        {messages.map(message => (
-          <div key={message.id} className="message">
+        {groups.map(group => (
+          <div key={group.id} className="message">
             <div className="message__header">
-              <span className="message__username">{message.username}</span>
-              <span className="message__timestamp">{message.timestamp}</span>
+              <span className="message__username">{group.username}</span>
+              <span className="message__time">{formatTime(group.timestamp)}</span>
             </div>
 
-            <p className="message__text">{message.text}</p>
+            {group.messages.map(message => (
+              <p key={message.id} className="message__text">{message.text}</p>
+            ))}
           </div>
         ))}
+
+        <div ref={messagesEndRef} />
       </div>
 
       <div className="composer">
@@ -84,4 +102,24 @@ export default function App() {
       </div>
     </div>
   );
+}
+
+function groupMessages(messages: Message[]): MessageGroup[] {
+  const groups: MessageGroup[] = [];
+  const gap = 10 * 60 * 1000;
+
+  for (const { id, username, text, timestamp } of messages) {
+    const group = groups.at(-1);
+
+    const sameUsername = group !== undefined && group.username === username;
+    const withinGap = sameUsername && Date.parse(timestamp) - Date.parse(group.timestamp) <= gap;
+
+    if (withinGap) {
+      group.messages.push({ id, text });
+    } else {
+      groups.push({ id, username, timestamp, messages: [{ id, text }] });
+    }
+  }
+
+  return groups;
 }
