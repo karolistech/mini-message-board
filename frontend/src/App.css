@@ -18,27 +18,38 @@
 }
 
 .header__avatar {
+  flex-shrink: 0;
   width: 48px;
   height: 48px;
   display: flex;
   justify-content: center;
   align-items: center;
+  border-radius: var(--radius-circle);
   font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .header__input {
   min-width: 0;
   padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   font: inherit;
   font-size: 1.25rem;
 }
 
+.header__input::placeholder {
+  font-size: 0.875rem;
+}
+
 .messages {
   flex: 1;
+  padding-right: 0.5rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  scrollbar-width: thin;
 }
 
 .loading {
@@ -55,6 +66,7 @@
 }
 
 .loading__text {
+  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -65,9 +77,17 @@
   align-items: center;
 }
 
+.error__text {
+  font-size: 0.875rem;
+}
+
 .error__button {
   width: 36px;
   height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
 }
 
 .error__icon {
@@ -88,6 +108,26 @@
   gap: 0.5rem;
 }
 
+.message__username {
+  font-size: 0.875rem;
+}
+
+.message__text {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message__text + .message__text {
+  margin-top: 0.25rem;
+}
+
+.message__timestamp {
+  font-size: 0.75rem;
+}
+
 .composer {
   display: flex;
   align-items: center;
@@ -95,11 +135,18 @@
 }
 
 .composer__textarea {
+  min-width: 0;
   flex: 1;
   padding: 0.5rem 1rem;
   resize: none;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
   font: inherit;
+}
+
+.composer__textarea::placeholder {
+  font-size: 0.875rem;
 }
 
 .composer__actions {
@@ -112,11 +159,24 @@
 .composer__button {
   width: 36px;
   height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-circle);
+}
+
+.composer__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .composer__icon {
   width: 50%;
   height: 50%;
+}
+
+.composer__counter {
+  font-size: 0.75rem;
 }
 
 @keyframes spin {
@@ -135,5 +195,6 @@
     width: 480px;
     height: min(750px, 100dvh - 4rem);
     border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
   }
 }

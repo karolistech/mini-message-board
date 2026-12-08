@@ -139,7 +139,7 @@ export default function App() {
           <div key={group.id} className="message">
             <div className="message__header">
               <span className="message__username">{group.username}</span>
-              <span className="message__time">{formatTime(group.timestamp)}</span>
+              <span className="message__timestamp">{formatTime(group.timestamp)}</span>
             </div>
 
             {group.messages.map(message => (
