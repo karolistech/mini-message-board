@@ -4,14 +4,20 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  background-color: var(--color-background);
 }
 
 .header {
   padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .header__user {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -24,7 +30,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--color-avatar);
+  border: 3px solid var(--color-accent);
   border-radius: var(--radius-circle);
+  color: var(--color-text);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -32,14 +41,38 @@
 .header__input {
   min-width: 0;
   padding: 0.5rem;
+  background: none;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
+  outline: none;
+  color: var(--color-username);
   font: inherit;
   font-size: 1.25rem;
 }
 
 .header__input::placeholder {
+  color: var(--color-label);
   font-size: 0.875rem;
+}
+
+.header__input:focus {
+  border-color: var(--color-focus);
+}
+
+.header__button {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+}
+
+.header__icon {
+  width: 60%;
+  height: 60%;
+  color: var(--color-icon);
 }
 
 .messages {
@@ -63,9 +96,11 @@
   width: 48px;
   height: 48px;
   animation: spin 1s linear infinite;
+  color: var(--color-icon);
 }
 
 .loading__text {
+  color: var(--color-text);
   font-size: 0.875rem;
   text-align: center;
 }
@@ -78,6 +113,7 @@
 }
 
 .error__text {
+  color: var(--color-text);
   font-size: 0.875rem;
 }
 
@@ -93,6 +129,7 @@
 .error__icon {
   width: 60%;
   height: 60%;
+  color: var(--color-icon);
 }
 
 .message {
@@ -109,12 +146,15 @@
 }
 
 .message__username {
+  color: var(--color-username);
   font-size: 0.875rem;
 }
 
 .message__text {
   padding: 0.5rem 0.75rem;
+  background-color: var(--color-surface);
   border-radius: var(--radius-md);
+  color: var(--color-text);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -125,6 +165,7 @@
 }
 
 .message__timestamp {
+  color: var(--color-label);
   font-size: 0.75rem;
 }
 
@@ -139,14 +180,22 @@
   flex: 1;
   padding: 0.5rem 1rem;
   resize: none;
+  background: none;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  outline: none;
   scrollbar-width: thin;
+  color: var(--color-text);
   font: inherit;
 }
 
 .composer__textarea::placeholder {
+  color: var(--color-label);
   font-size: 0.875rem;
+}
+
+.composer__textarea:focus {
+  border-color: var(--color-focus);
 }
 
 .composer__actions {
@@ -162,6 +211,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--color-surface);
   border-radius: var(--radius-circle);
 }
 
@@ -173,9 +223,11 @@
 .composer__icon {
   width: 50%;
   height: 50%;
+  color: var(--color-icon);
 }
 
 .composer__counter {
+  color: var(--color-text);
   font-size: 0.75rem;
 }
 
@@ -196,5 +248,24 @@
     height: min(750px, 100dvh - 4rem);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+    box-shadow: var(--color-shadow);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header__input:hover {
+    background-color: var(--color-hover);
+  }
+
+  .header__button:hover {
+    background-color: var(--color-hover);
+  }
+
+  .error__button:hover {
+    background-color: var(--color-hover);
+  }
+
+  .composer__button:not(:disabled):hover {
+    background-color: var(--color-hover);
   }
 }

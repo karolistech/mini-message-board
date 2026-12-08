@@ -1,5 +1,19 @@
 :root {
+  color-scheme: dark;
+
+  --color-page: radial-gradient(circle at center, #252d40, #14171f 75%);
+  --color-background: #222736;
+  --color-surface: #3a4260;
+  --color-avatar: #444d68;
+  --color-accent: #7aa2ff;
+  --color-username: #f1f3f8;
+  --color-label: #a9b1c7;
+  --color-text: #e8ebf3;
+  --color-icon: #c5cbdc;
   --color-border: #4a5473;
+  --color-hover: #3d4663;
+  --color-focus: #7aa2ff;
+  --color-shadow: 0 0 16px rgba(0 0 0 / 50%);
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -7,10 +21,33 @@
   --radius-circle: 50%;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-page: radial-gradient(circle at center, #f4f6fb, #c9d0e0 75%);
+  --color-background: #ffffff;
+  --color-surface: #e8ecf5;
+  --color-avatar: #d5dbeb;
+  --color-accent: #3f6fe0;
+  --color-username: #1b2030;
+  --color-label: #5d6680;
+  --color-text: #262c3d;
+  --color-icon: #4a5470;
+  --color-border: #c3cadb;
+  --color-hover: #dde3f1;
+  --color-focus: #3f6fe0;
+  --color-shadow: 0 0 16px rgba(0 0 0 / 10%);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+body {
+  background: var(--color-page);
+  font-family: system-ui;
 }
 
 button {

@@ -1,5 +1,6 @@
 import { type ChangeEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 
+import type { Theme } from "#/types/theme.ts";
 import type { Message, MessageGroup } from "#/types/message.ts";
 
 import { createMessage, fetchMessages } from "#/api/messages.ts";
@@ -10,6 +11,7 @@ import "#/App.css";
 import icons from "#/assets/icons/icons.svg";
 
 export default function App() {
+  const [theme, setTheme] = useState<Theme>("dark");
   const [username, setUsername] = useState<string>("Guest");
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState<string>("");
@@ -23,7 +25,11 @@ export default function App() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const disabled = !username.trim() || !text.trim() || loading || sending;
+  const disabled = !username.trim() || !text.trim() || loading || sending || error;
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 5000);
@@ -76,6 +82,12 @@ export default function App() {
     setAttempt(attempt => attempt + 1);
   }
 
+  function toggleTheme() {
+    const value = theme === "light" ? "dark" : "light";
+
+    setTheme(value);
+  }
+
   function updateUsername(e: ChangeEvent<HTMLInputElement>) {
     const value = e.target.value;
 
@@ -108,6 +120,12 @@ export default function App() {
             value={username} onChange={updateUsername} maxLength={20}
           />
         </div>
+
+        <button className="header__button" onClick={toggleTheme}>
+          <svg className="header__icon">
+            <use href={`${icons}#${theme === "light" ? "light-theme" : "dark-theme"}`} />
+          </svg>
+        </button>
       </header>
 
       <div className="messages">
