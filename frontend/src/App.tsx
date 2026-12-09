@@ -4,6 +4,7 @@ import type { Theme } from "#/types/theme.ts";
 import type { Message, MessageGroup } from "#/types/message.ts";
 
 import { createMessage, fetchMessages } from "#/api/messages.ts";
+import { storage } from "#/api/local-storage.ts";
 
 import { formatTime } from "#/utils/format-time.ts";
 
@@ -11,8 +12,8 @@ import "#/App.css";
 import icons from "#/assets/icons/icons.svg";
 
 export default function App() {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [username, setUsername] = useState<string>("Guest");
+  const [theme, setTheme] = useState<Theme>(() => storage.getTheme() ?? "dark");
+  const [username, setUsername] = useState<string>(() => storage.getUsername() ?? "Guest");
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
@@ -86,12 +87,14 @@ export default function App() {
     const value = theme === "light" ? "dark" : "light";
 
     setTheme(value);
+    storage.setTheme(value);
   }
 
   function updateUsername(e: ChangeEvent<HTMLInputElement>) {
     const value = e.target.value;
 
     setUsername(value);
+    storage.setUsername(value);
   }
 
   function handleInput(e: ChangeEvent<HTMLTextAreaElement>) {
